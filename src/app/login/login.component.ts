@@ -1,0 +1,88 @@
+import { Component, OnInit } from '@angular/core';
+import { HttpService } from '../http.service';
+import { Router } from '@angular/router';
+import { NgForm } from '@angular/forms';
+import { CookieService } from 'ngx-cookie-service';
+import { CookieConsentService } from '../service/cookie-consent.service';
+
+@Component({
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.css'],
+    standalone: false
+})
+export class LoginComponent implements OnInit {
+
+  constructor(
+    private router: Router, 
+    private service: HttpService, 
+    private cookieService: CookieService,
+    private cookieConsentService: CookieConsentService
+  ) { }
+
+  ngOnInit(): void {
+    this.checkCookieConsent();
+  }
+
+  email_pattern = '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
+  password_pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^+=])[A-Za-z\d@$!%*?&#^+=]{8,}$/;
+  msg: any = "";
+  hide = true;
+  name: string = "";
+  id: string = "";
+  jwtToken: string = "";
+  cookieDeclined: boolean = false;
+
+  checkCookieConsent(): void {
+    const consentStatus = this.cookieConsentService.getConsentStatus();
+    if (consentStatus === 'declined') {
+      this.cookieDeclined = true;
+      this.msg = "Cookies are required for login. Please accept cookies to continue.";
+    }
+  }
+
+  async onSubmit(f: any) {
+    const consentStatus = this.cookieConsentService.getConsentStatus();
+    if (consentStatus === 'declined') {
+      this.msg = "Cookies are required for authentication. Please accept cookies to login.";
+      return;
+    }
+
+    if (consentStatus === 'not_set') {
+      this.msg = "Please accept cookies to continue with login.";
+      return;
+    }
+
+    let obj = {
+      username: f.value.email,
+      password: f.value.password
+    };
+    try {
+      // const loginResponse: any =await this.service.login(obj).toPromise();
+      const loginResponse: any = {
+        message: 'Login successful',
+        data: {
+          name: 'Demo User',
+          id: '123',
+          jwtToken: '123'
+        },
+        status: '200'
+      };
+    if (loginResponse.message == 'Login successful') {
+      this.router.navigate(['/dashboard']);
+      this.name = loginResponse.data.name;
+      this.id = loginResponse.data.userId;
+      this.jwtToken = loginResponse.data.token;
+      localStorage.setItem("login", loginResponse.status);
+      localStorage.setItem("name", this.name);
+      localStorage.setItem("id", this.id);
+      localStorage.setItem("jwtToken", this.jwtToken);
+      } else {
+        this.msg = loginResponse.message;
+      }
+    } catch (error: any) {
+      this.msg = error.error?.message || "Login failed. Please try again.";
+    }
+  }
+
+}

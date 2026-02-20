@@ -1,0 +1,57 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.css';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.bg_background{
+    background-color: rgb(129, 202, 231);
+}
+
+/* .bg_background_signup{
+    background-color: rgb(163, 103, 219);
+} */
+
+.bg_background_addNewPatient{
+    background-color: aliceblue;
+}
+
+.bg_background_addAppointment{
+    background-color: aliceblue;
+}
+
+.bg_background_addPrescription{
+    background-color: aliceblue;
+}
+
+/* Update Drug Dialog Styling */
+.update-drug-dialog .mat-dialog-container {
+    padding: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Modern Dialog Styling */
+.modern-dialog .mat-dialog-container {
+    padding: 30px !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+    max-width: 90vw;
+}
+
+.modern-dialog .mat-dialog-title {
+    padding: 0 !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.modern-dialog .mat-dialog-content {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.modern-dialog .mat-dialog-actions {
+    padding: 0 !important;
+    margin: 0 !important;
+}

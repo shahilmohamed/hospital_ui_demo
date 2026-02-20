@@ -1,0 +1,67 @@
+.addPrescriptionform {
+    text-align: center;
+}
+
+.adjacent-input {
+    padding: 0px 15px 0px;
+}
+
+.main-div {
+    background: rgb(251, 251, 251) none;
+    margin: 10rem auto 30px;
+    width: 80%;
+    padding: 50px 70px 70px 70px;
+    border-radius: 15px;
+}
+
+.panel {
+    /* border: 0; */
+    border-radius: 0;
+    box-shadow: black;
+    margin-bottom: 0;
+}
+
+.panel p {
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 24px;
+}
+
+.example-form {
+    margin: 0 auto;
+    min-width: 150px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.example-full-width {
+    width: 100%;
+}
+
+mat-card {
+  padding: 20px;
+  background: #ffffff;
+}
+
+mat-form-field {
+  display: block;
+}
+
+mat-chip {
+  background: #e3f2fd;
+  margin: 4px;
+}
+
+::ng-deep .custom-select-panel .scroll-container {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.full-width {
+  width: 300px;
+}
+
+::ng-deep .mat-autocomplete-panel {
+  max-height: 250px !important;
+  overflow-y: auto !important;
+}

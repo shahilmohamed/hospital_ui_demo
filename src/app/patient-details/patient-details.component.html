@@ -1,0 +1,70 @@
+<!-- Header -->
+<app-header></app-header>
+
+<div class="patients-container">
+  <!-- Title and Search Section -->
+  <div class="title-search-container">
+    <h2 class="section-title-inline">Patient Details</h2>
+    <mat-form-field class="search-form-field-inline" appearance="fill">
+      <mat-label>Search</mat-label>
+      <input matInput type="text" [(ngModel)]="value" (keyup.enter)="onClickSearch(value)">
+      <button matSuffix mat-icon-button aria-label="Search" (click)="onClickSearch(value)">
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card-container">
+    <mat-card class="table-card">
+      <mat-card-content>
+        <div class="table-responsive">
+          <table class="patients-table">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>Mobile</th>
+                <th>Blood Group</th>
+                <th>Address</th>
+                <th>Records</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (patient of tempPatients | paginate : { itemsPerPage: 10, currentPage: page, totalItems: totalPage * 10 }; track patient; let i = $index) {
+                <tr>
+                  <td>{{ patient.id }}</td>
+                  <td class="patient-name">
+                    {{ patient.firstname + " " + patient.lastname | titlecase }}
+                  </td>
+                  <td>{{ patient.gender | titlecase }}</td>
+                  <td>{{ calculateAge(patient.dob) }}</td>
+                  <td>{{ patient.contactNumber }}</td>
+                  <td>
+                    <span class="blood-group-badge">
+                      {{ patient.bloodGroup | titlecase }}
+                    </span>
+                  </td>
+                  <td>{{ patient.address | titlecase }}</td>
+                  <td class="action-buttons">
+                    <a [routerLink]="['/dashboard/medical-history', patient.id]" mat-raised-button color="primary" class="action-btn view-btn">
+                      <mat-icon>history</mat-icon>
+                      View History
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-container">
+          <pagination-controls (pageChange)="getPage($event)" [maxSize]="7" [responsive]="true" [previousLabel]="'Previous'" [nextLabel]="'Next'">
+          </pagination-controls>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+<app-footer></app-footer>
