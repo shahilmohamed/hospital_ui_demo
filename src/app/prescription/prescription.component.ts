@@ -13,6 +13,7 @@ import { MedicalHistory } from '../model/MedicalHistory';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
     selector: 'app-prescription',
@@ -26,7 +27,8 @@ export class PrescriptionComponent implements OnInit {
     private route: ActivatedRoute,
     public dialogRef: MatDialogRef<Appointment>,
     @Inject(MAT_DIALOG_DATA) public data: Appointment,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -79,20 +81,30 @@ export class PrescriptionComponent implements OnInit {
 
   async onSubmit(f: any) {
     try {
-      const patientResponse: any = await this.service
-        .getPatientById(this.appointmentDetails.patient_id)
-        .toPromise();
-      this.patient = patientResponse.data;
-
-      const doctorResponse: any = await this.service
-        .getDoctorById(this.appointmentDetails.doctor_id)
-        .toPromise();
-      this.doctor = doctorResponse.data[0];
-
-      if (!this.doctor || !this.patient) {
-        console.error('Doctor or patient not found');
-        return;
-      }
+      this.patient = {
+        "id": 78,
+        "firstname": "Alicia",
+        "lastname": "Laborde",
+        "address": "Liaoyang",
+        "bloodGroup": "A-",
+        "contactNumber": "5339712367",
+        "gender": "Female",
+        "dob": "2015-11-15"
+      };
+      this.doctor = {
+        "id": 1,
+        "firstname": "demo",
+        "lastname": "doctor",
+        "email": "demodoctor@gmail.com",
+        "phoneNumber": "9876543210",
+        "address": "Bangalore",
+        "bloodGroup": "B+",
+        "dob": "2005-03-11",
+        "specialization": "general medicine",
+        "password": "**********",
+        "role": "doctor",
+        "gender": "male",
+      };
 
       const medicalHistory: MedicalHistory = {
         diagnosisDate: this.appointmentDetails.diagnosisDate,
@@ -109,13 +121,10 @@ export class PrescriptionComponent implements OnInit {
         .addHistory(medicalHistory)
         .toPromise();
       if(historyResponse.status == 200){
-        this.toastr.success(historyResponse.message, 'Success');
+        this.snackBar.open(historyResponse.message, 'Close', { duration: 3000});
       }
-      else if(historyResponse.status == 204){
-        this.toastr.info(historyResponse.message, 'Info');
-      }
-      else if(historyResponse.status == 403){
-        this.toastr.error(historyResponse.message, 'Error');
+      else {
+        this.snackBar.open(historyResponse.message, 'Close', { duration: 3000});
       }
       this.dialogRef.close(true);
     } catch (error) {

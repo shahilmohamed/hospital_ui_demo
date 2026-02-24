@@ -43,8 +43,10 @@ export class UpdateDrugComponent implements OnInit {
     if(this.drugDetails.name != this.actualDrugDetails.name || this.drugDetails.mrp != this.actualDrugDetails.mrp || this.drugDetails.perPieceRate != this.actualDrugDetails.perPieceRate || this.drugDetails.quantity != this.actualDrugDetails.quantity){
       const response = await this.service.updateDrug(this.drugDetails).toPromise();
       if(response.message == 'Drug Updated Successfully!!!'){
+        this.snackBar.open(response.message, 'Close', { duration: 3000});
         this.dialogRef.close(true);
       }else{
+        this.snackBar.open(response.message, 'Close', { duration: 3000});
         this.dialogRef.close(false);
       }
     }else{

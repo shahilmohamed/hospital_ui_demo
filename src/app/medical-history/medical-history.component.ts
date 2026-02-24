@@ -29,7 +29,7 @@ export class MedicalHistoryComponent implements OnInit {
   constructor(private route: ActivatedRoute, private service: HttpService) { }
 
   ngOnInit() {
-    this.patientId = Number(this.route.snapshot.paramMap.get('id'));
+    this.patientId = 1;
     document.body.className = 'bg_background_addNewPatient';
     const patient: Patient = {
       id: this.patientId,
